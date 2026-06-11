@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wholesale stationery solutions for businesses - bulk orders, competitive pricing tiers, and dedicated support.">
+  <title>Wholesale | Stationery Co.</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .wholesale-hero {
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px;
+      background: linear-gradient(rgba(45, 95, 70, 0.1), rgba(45, 95, 70, 0.05));
+      border-bottom: 1px solid var(--neutral);
+    }
+    
+    .wholesale-hero h1 {
+      color: var(--forest-green);
+    }
+    
+    .pricing-tiers {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin: 48px 0;
+    }
+    
+    @media (min-width: 768px) {
+      .pricing-tiers {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .pricing-card {
+      background: white;
+      border: 1px solid var(--neutral);
+      border-radius: 8px;
+      padding: 32px;
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+    
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-heavy);
+    }
+    
+    .pricing-card.featured {
+      border: 2px solid var(--forest-green);
+      background: rgba(45, 95, 70, 0.03);
+    }
+    
+    .pricing-tier {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--rich-slate);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    
+    .pricing-card.featured .pricing-tier {
+      color: var(--forest-green);
+    }
+    
+    .pricing-moq {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--deep-charcoal);
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--neutral);
+    }
+    
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    
+    .pricing-features li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--neutral);
+      font-size: 14px;
+      color: var(--rich-slate);
+    }
+    
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+    
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--forest-green);
+      font-weight: bold;
+      margin-right: 8px;
+    }
+    
+    .bulk-finder {
+      background: white;
+      border: 1px solid var(--neutral);
+      border-radius: 8px;
+      padding: 32px;
+      margin-top: 64px;
+    }
+    
+    .bulk-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+    }
+    
+    .bulk-table th,
+    .bulk-table td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--neutral);
+    }
+    
+    .bulk-table th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--rich-slate);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .bulk-table td {
+      font-size: 14px;
+      color: var(--deep-charcoal);
+    }
+    
+    .bulk-table tr:hover {
+      background: var(--warm-cream);
+    }
+    
+    .accordion-item {
+      border: 1px solid var(--neutral);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    
+    .accordion-header {
+      width: 100%;
+      padding: 20px 24px;
+      background: white;
+      border: none;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--deep-charcoal);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .accordion-header::after {
+      content: '+';
+      font-size: 20px;
+      color: var(--burnt-orange);
+    }
+    
+    .accordion-item.active .accordion-header::after {
+      content: '−';
+    }
+    
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-base);
+    }
+    
+    .accordion-content-inner {
+      padding: 24px;
+      background: var(--warm-cream);
+      font-size: 14px;
+      color: var(--rich-slate);
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">Stationery Co.</a>
+      
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-menu">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="products.html" class="nav-link">Products</a></li>
+        <li><a href="wholesale.html" class="nav-link active">Wholesale</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      
+      <div class="nav-icons">
+        <a href="cart.html" aria-label="Shopping cart" style="position: relative;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" style="position: absolute; top: -8px; right: -8px; background: var(--burnt-orange); color: white; font-size: 12px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Wholesale Hero -->
+    <section class="wholesale-hero">
+      <div class="hero-content">
+        <h1>Wholesale Solutions for Businesses</h1>
+        <p>Bulk orders • Competitive pricing • Dedicated account support • Custom branding available</p>
+        <div class="hero-actions">
+          <a href="#bulk-finder" class="btn btn-primary">Browse Bulk Catalog</a>
+          <a href="contact.html" class="btn btn-outline">Request Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Why Partner With Us</h2>
+        <p class="section-subtitle">Built for businesses of all sizes</p>
+      </div>
+      
+      <div class="product-grid">
+        <div class="split-card reveal" style="padding: 32px;">
+          <div style="font-size: 48px; margin-bottom: 16px;">📦</div>
+          <h3 style="margin-bottom: 12px;">Volume Discounts</h3>
+          <p style="font-size: 14px; color: var(--rich-slate);">Tiered pricing that rewards larger orders. The more you buy, the more you save.</p>
+        </div>
+        
+        <div class="split-card reveal" style="padding: 32px;">
+          <div style="font-size: 48px; margin-bottom: 16px;">💰</div>
+          <h3 style="margin-bottom: 12px;">Flexible Pricing</h3>
+          <p style="font-size: 14px; color: var(--rich-slate);">Custom quotes for enterprise orders. Net-30 terms available for qualified businesses.</p>
+        </div>
+        
+        <div class="split-card reveal" style="padding: 32px;">
+          <div style="font-size: 48px; margin-bottom: 16px;">🤝</div>
+          <h3 style="margin-bottom: 12px;">Dedicated Support</h3>
+          <p style="font-size: 14px; color: var(--rich-slate);">Personal account manager for premium tier partners. Priority shipping & support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Tiers Section -->
+    <section class="section" style="background: var(--warm-cream);">
+      <div class="section-header">
+        <h2 class="section-title">Pricing Tiers</h2>
+        <p class="section-subtitle">Choose the level that fits your business</p>
+      </div>
+      
+      <div class="pricing-tiers">
+        <!-- Standard Tier -->
+        <div class="pricing-card reveal">
+          <h3 class="pricing-tier">Standard</h3>
+          <p class="pricing-mono">MOQ: 50 units</p>
+          <ul class="pricing-features">
+            <li>5-10% discount on retail prices</li>
+            <li>Standard shipping rates</li>
+            <li>Email support</li>
+            <li>30-day return policy</li>
+            <li>Access to wholesale catalog</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width: 100%;">Get Started</a>
+        </div>
+        
+        <!-- Premium Tier -->
+        <div class="pricing-card featured reveal">
+          <h3 class="pricing-tier">Premium</h3>
+          <p class="pricing-moq">MOQ: 200 units</p>
+          <ul class="pricing-features">
+            <li>15-25% discount on retail prices</li>
+            <li>Free shipping on orders $500+</li>
+            <li>Priority email & phone support</li>
+            <li>60-day return policy</li>
+            <li>Custom branding options (MOQ 500)</li>
+            <li>Quarterly product previews</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+        </div>
+        
+        <!-- Enterprise Tier -->
+        <div class="pricing-card reveal">
+          <h3 class="pricing-tier">Enterprise</h3>
+          <p class="pricing-moq">MOQ: 1000+ units</p>
+          <ul class="pricing-features">
+            <li>30-40% discount on retail prices</li>
+            <li>Free expedited shipping</li>
+            <li>Dedicated account manager</li>
+            <li>90-day return policy</li>
+            <li>Full custom branding services</li>
+            <li>Net-30 payment terms</li>
+            <li>Early access to new products</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width: 100%;">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk Product Finder -->
+    <section id="bulk-finder" class="section">
+      <div class="bulk-finder reveal">
+        <h2 style="margin-bottom: 16px;">Bulk Product Finder</h2>
+        <p style="color: var(--rich-slate); margin-bottom: 24px;">Search our wholesale catalog by SKU or product name</p>
+        
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <input type="text" placeholder="Search by SKU or product name..." class="form-input" style="flex: 1; min-width: 250px;">
+          <select class="form-select" style="min-width: 150px;">
+            <option>All Categories</option>
+            <option>Notebooks</option>
+            <option>Pens</option>
+            <option>Organization</option>
+            <option>Paper Goods</option>
+          </select>
+          <button class="btn btn-secondary">Search</button>
+        </div>
+        
+        <table class="bulk-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>SKU</th>
+              <th>MOQ</th>
+              <th>Unit Price</th>
+              <th>Bulk Price (500+)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Premium Leather Notebook A5</td>
+              <td class="mono">SKU-NB-001</td>
+              <td>50 units</td>
+              <td class="mono">$18.99</td>
+              <td class="mono">$14.99</td>
+              <td><a href="#" class="btn btn-ghost">Add to Quote</a></td>
+            </tr>
+            <tr>
+              <td>Classic Ballpoint Pens (Box of 50)</td>
+              <td class="mono">SKU-PEN-012</td>
+              <td>10 boxes</td>
+              <td class="mono">$22.50</td>
+              <td class="mono">$17.00</td>
+              <td><a href="#" class="btn btn-ghost">Add to Quote</a></td>
+            </tr>
+            <tr>
+              <td>Desk Organizer Set</td>
+              <td class="mono">SKU-ORG-005</td>
+              <td>25 units</td>
+              <td class="mono">$29.99</td>
+              <td class="mono">$23.50</td>
+              <td><a href="#" class="btn btn-ghost">Add to Quote</a></td>
+            </tr>
+            <tr>
+              <td>Premium Cardstock Pack (100 sheets)</td>
+              <td class="mono">SKU-PAP-023</td>
+              <td>50 packs</td>
+              <td class="mono">$14.99</td>
+              <td class="mono">$11.25</td>
+              <td><a href="#" class="btn btn-ghost">Add to Quote</a></td>
+            </tr>
+            <tr>
+              <td>Hardcover Journal - Large</td>
+              <td class="mono">SKU-NB-008</td>
+              <td>50 units</td>
+              <td class="mono">$16.50</td>
+              <td class="mono">$12.99</td>
+              <td><a href="#" class="btn btn-ghost">Add to Quote</a></td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div style="text-align: center; margin-top: 32px;">
+          <button class="btn btn-outline">Download Full Catalog (PDF)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: var(--warm-cream);">
+      <div class="section-header">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know about wholesale ordering</p>
+      </div>
+      
+      <div style="max-width: 800px; margin: 0 auto;">
+        <div class="accordion-item">
+          <button class="accordion-header">What's your minimum order quantity?</button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              Our minimum order quantity varies by product tier. Standard tier starts at 50 units per SKU, Premium at 200 units, and Enterprise at 1000+ units. Some products may have specific MOQs based on manufacturing constraints. Contact our sales team for custom arrangements.
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <button class="accordion-header">Do you offer custom branding?</button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              Yes! We offer custom branding services including logo printing, custom packaging, and personalized product designs. Minimum order quantities for custom branding start at 500 units. Lead time is typically 4-6 weeks for branded products. Request a quote for detailed pricing.
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <button class="accordion-header">What payment terms do you accept?</button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              We accept credit cards, bank transfers, and PayPal for standard orders. Premium and Enterprise partners qualify for Net-30 payment terms upon credit approval. Large enterprise orders may be eligible for custom payment plans. All prices are in USD.
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <button class="accordion-header">What's your shipping policy for bulk orders?</button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              Standard shipping applies to all orders under $500. Premium partners receive free shipping on orders over $500, and Enterprise partners get free expedited shipping on all orders. International shipping is available with calculated rates at checkout. Typical lead time is 5-7 business days for in-stock items.
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <button class="accordion-header">Can I request samples before placing a bulk order?</button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              Absolutely! We offer sample kits for serious buyers. Sample kits cost $50 (credited toward your first bulk order of $500+). Each kit includes representative products from our main categories. Contact our sales team to arrange sample delivery.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section text-center">
+      <h2 style="margin-bottom: 16px;">Ready to Get Started?</h2>
+      <p style="max-width: 600px; margin: 0 auto 32px; color: var(--rich-slate);">Partner with us for quality stationery at wholesale prices. Our team is ready to help you find the perfect products for your business.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="contact.html" class="btn btn-primary">Request a Quote</a>
+        <a href="products.html" class="btn btn-outline">Browse Products</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Shop</h4>
+        <ul class="footer-links">
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html?category=notebooks">Notebooks</a></li>
+          <li><a href="products.html?category=pens">Writing Instruments</a></li>
+          <li><a href="products.html?category=organization">Organization</a></li>
+          <li><a href="wholesale.html">Wholesale</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="contact.html">Become a Partner</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Connect</h4>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.173 0 7.41 2.967 7.41 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.62 0 12.017 0z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 Stationery Co. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <div class="scroll-to-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
